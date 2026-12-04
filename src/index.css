@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-slate-canvas: #0f172a;
+  --color-pine-surface: #132035;
+  --color-pine-elevated: #192942;
+  --color-festive-gold: #f59e0b;
+  --color-festive-crimson: #ef4444;
+  --color-festive-spruce: #10b981;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0f172a;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0f172a;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 185, 129, 0.11), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 88% -5%, rgba(245, 158, 11, 0.12), transparent 58%),
+      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(239, 68, 68, 0.08), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile card surface with warm candlelight elevation (no neon outlines) */
+.festive-surface {
+  background: linear-gradient(180deg, rgba(25, 41, 66, 0.86) 0%, rgba(18, 30, 50, 0.94) 100%);
+  border: 1px solid rgba(248, 250, 252, 0.09);
+  box-shadow:
+    0 14px 34px -14px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.festive-surface-hover {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.festive-surface-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(248, 250, 252, 0.16);
+  box-shadow:
+    0 20px 40px -16px rgba(2, 6, 23, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Answer reveal container animation */
+@keyframes answerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-reveal {
+  animation: answerReveal 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide horizontal scrollbar on mobile tab strip while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
