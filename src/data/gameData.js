@@ -5,13 +5,12 @@
 export const PARTY_META = {
   title: 'Friendsmas 2026',
   subtitle: '2026 Friends Wrapped & Mini-Games Night',
-  formatNote: '9 Friends · 3 Teams of 3',
+  formatNote: '9 Friends · 2 Teams',
 };
 
 export const DEFAULT_TEAMS = [
   { id: 'team-santa', name: 'Team Santa', score: 0 },
   { id: 'team-grinch', name: 'Team Grinch', score: 0 },
-  { id: 'team-elves', name: 'Team Elves', score: 0 },
 ];
 
 export const NAV_TABS = [
@@ -84,7 +83,7 @@ export const MINI_GAMES_DATA = {
       setup: '2 bowls per team placed side-by-side (or relay distance apart) and 15 candy canes.',
       howToPlay:
         'Each player holds one candy cane in their mouth as a hook to transfer candy canes from Bowl A to Bowl B in a 90-second team relay. Strictly zero hands allowed—if a candy cane drops on the table, hook it back up or tag the next teammate!',
-      scoring: '1st Place = 5 pts · 2nd Place = 3 pts · 3rd Place = 1 pt',
+      scoring: '1st Place = 5 pts · 2nd Place = 2 pts',
     },
     {
       id: 'mg-2',
@@ -121,7 +120,7 @@ export const MINI_GAMES_DATA = {
       timerPresetId: 'gingerbread-20m',
       isFinale: true,
       setup:
-        '1 Gingerbread House kit, royal icing mortar, and festive lollies/decorations per team of 3.',
+        '1 Gingerbread House kit, royal icing mortar, and festive lollies/decorations per team.',
       howToPlay:
         'Teams have 15–20 minutes on the clock to engineer, assemble, and decorate their dream festive property. Immediately after tools-down, each team delivers a high-energy 30-second Melbourne Real Estate Auction Pitch ("On the market, booming inner-north charm, indoor-outdoor flow!") to convince the judges.',
       scoring: 'Up to 10 pts max per team across 4 judging categories:',

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_TEAMS } from '../data/gameData';
 
-const STORAGE_KEY = 'friendsmas_2026_scoreboard_v1';
+const STORAGE_KEY = 'friendsmas_2026_scoreboard_v2';
 const COLLAPSED_KEY = 'friendsmas_2026_scoreboard_collapsed_v1';
 
 const TEAM_THEMES = [
@@ -24,11 +24,6 @@ const TEAM_THEMES = [
     scoreText: 'text-white',
     dot: 'bg-emerald-400',
   },
-  {
-    badgeBg: 'bg-amber-500/15 text-amber-300 border-amber-400/25',
-    scoreText: 'text-white',
-    dot: 'bg-amber-400',
-  },
 ];
 
 function formatScore(score) {
@@ -41,7 +36,7 @@ export default function Scoreboard() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === 3) {
+        if (Array.isArray(parsed) && parsed.length === DEFAULT_TEAMS.length) {
           return parsed;
         }
       }
@@ -219,9 +214,9 @@ export default function Scoreboard() {
           </div>
         </div>
 
-        {/* Expanded 3-team interactive grid */}
+        {/* Expanded 2-team interactive grid */}
         {!isCollapsed && (
-          <div className="mt-2.5 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="mt-2.5 grid grid-cols-1 gap-3 md:grid-cols-2">
             {teams.map((team, idx) => {
               const isLeading = hasLeader && team.score === maxScore;
               const isEditing = editingId === team.id;
