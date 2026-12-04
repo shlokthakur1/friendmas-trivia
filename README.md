@@ -1,41 +1,25 @@
-# Friendsmas 2026 — Trivia & Mini-Games Web App
+# Friendsmas 2026 — 2026 Friends Wrapped & Mini-Games
 
-Interactive, TV-castable and phone-friendly React + Vite + Tailwind CSS party hub built for a 9-person Friendsmas game night (3 teams of 3).
+Interactive, TV-castable React + Vite + Tailwind CSS party hub built for our 9-person Friendsmas night (`Havish, Kan, Aanshi, Vedha, Vihaan, Shlok, Prachi, Arnav, Adhithi`).
 
-## Features
+## 2 Main Tabs
 
-- **Persistent Live Team Scoreboard (`src/components/Scoreboard.jsx`)**:
-  - Editable team names (default: **Team Santa**, **Team Grinch**, **Team Elves**).
-  - Quick `+1`, `+2`, `+5`, `+0.5`, and `-1` controls, automatic 1st-place crown indicator, collapsible mobile/TV drawer, and `localStorage` persistence.
-- **Host Controls & TV Spotlight Mode**:
-  - Default **TV Safe Mode** keeps every answer and landmark `alt` text hidden until its card's **Reveal** button is clicked.
-  - Global **Host Mode** toggle reveals all answers at once (handy on the host's phone while casting TV Safe Mode to the living room TV).
-  - Any trivia card, group poll, flag, or European photo can expand into a distraction-free **TV Fullscreen Spotlight** modal.
-- **5 Game Tabs (`src/data/gameData.js`)**:
-  1. **Round 1: 2026 Wrapped** — 8 flashcard questions across Sports, Music, Movies, Space, Aussie, Bollywood, Design, and Global (1 pt each).
-  2. **Round 2: Name That Tune** — 8 tracks with Vibe badges, one-click **Open in Spotify** links, and click-to-reveal Title & Artist (2 pts each).
-  3. **Round 3: Group Poll ("Who in the Room?")** — Interactive chips for all 9 players (`Havish, Kan, Aanshi, Vedha, Vihaan, Shlok, Prachi, Arnav, Adhithi`) + 8 majority-rules superlatives with persistent winner tagging (2 pts each).
-  4. **Round 4: Visual Finale** — Part A Emoji Movie Decoder, Part B The Flag Game (`flagcdn.com`), and Part C Where in Europe Is This Photo? (2 pts each).
-  5. **Mini-Games & Finale** — Built-in precision arena timer (`src/components/TimerWidget.jsx`) with presets for `90s Candy Cane Relay`, `10.00s Blind Count` (with Blind TV Screen mask & stand-up timestamp markers), `20m Gingerbread Showdown`, and `30s Melbourne Auction Pitch`, plus structured rule & rubric cards.
+1. **2026 Friends Wrapped (`src/components/WrappedExperience.jsx`, `src/data/wrappedData.js`)**:
+   - Spotify Wrapped–style **12-Slide Interactive TV Story Deck** with segmented progress bars, keyboard arrow navigation, auto-play, optional WebAudio synth cues, and **TV Cinema Fullscreen Mode**.
+   - Powered by real Messenger analytics from **`fascists and liberals`** (`1,576` messages, `9,323` words, `779` reactions, `176` photos/videos) plus `9` splinter friend-group threads (`3,924` multiverse messages).
+   - Individual **2026 Superlative & Persona Spotlight Cards** for all 9 friends, interactive **“Who Typed This?”** TV reveal game, activity charts, and a filterable Quote Vault.
+2. **Mini-Games & Finale (`src/components/Scoreboard.jsx`, `src/components/TimerWidget.jsx`, `src/data/gameData.js`)**:
+   - Persistent **Live Team Scoreboard** (editable team names, `+1`, `+2`, `+5`, `+0.5`, `-1`, `localStorage` persistence).
+   - Built-in **Arena Countdown & Precision 10.00s Blind Stopwatch** with Blind TV Screen mask & stand-up timestamp markers.
+   - All 4 physical showdowns culminating in **Prachi’s Gingerbread House Showdown** & 30-second Melbourne Real Estate Auction Pitch.
 
-## Customizing Content
-
-All questions, answers, Spotify search links, player names, image paths, and mini-game rules live in a single file:
-
-- `src/data/gameData.js`
-
-## Local Development
+## Local Development & Build
 
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build & GitHub Pages Deployment
-
-```bash
+npm run lint
 npm run build
 ```
 
-Configured with `base: './'` in `vite.config.js` and `.github/workflows/deploy.yml` to automatically build and publish `./dist` to the `gh-pages` branch on every push to `main`.
-To finish enabling GitHub Pages once `gh-pages` is created, ensure **Settings → Pages → Build and deployment → Source** is set to **Deploy from a branch** (`gh-pages` / `/ (root)`).
+Automatically deployed to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`.

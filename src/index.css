@@ -5,9 +5,10 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-slate-canvas: #0f172a;
-  --color-pine-surface: #132035;
-  --color-pine-elevated: #192942;
+  --color-slate-canvas: #090e1a;
+  --color-pine-surface: #111c2f;
+  --color-pine-elevated: #17263f;
+  --color-wrapped-green: #1ed760;
   --color-festive-gold: #f59e0b;
   --color-festive-crimson: #ef4444;
   --color-festive-spruce: #10b981;
@@ -20,18 +21,18 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #0f172a;
+    background-color: #090e1a;
     color: #f8fafc;
     scroll-behavior: smooth;
   }
 
   body {
     min-height: 100vh;
-    background-color: #0f172a;
+    background-color: #090e1a;
     background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 185, 129, 0.11), transparent 60%),
-      radial-gradient(ellipse 70% 45% at 88% -5%, rgba(245, 158, 11, 0.12), transparent 58%),
-      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(239, 68, 68, 0.08), transparent 65%);
+      radial-gradient(ellipse 75% 50% at 12% -8%, rgba(30, 215, 96, 0.13), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 88% -5%, rgba(245, 158, 11, 0.13), transparent 58%),
+      radial-gradient(ellipse 65% 45% at 50% 108%, rgba(239, 68, 68, 0.09), transparent 65%);
     background-attachment: fixed;
   }
 
@@ -48,18 +49,18 @@
   button:focus-visible,
   a:focus-visible,
   [role="button"]:focus-visible {
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #1ed760;
     outline-offset: 2px;
   }
 }
 
-/* Tactile card surface with warm candlelight elevation (no neon outlines) */
+/* Tactile card surface with warm depth (zero neon borders) */
 .festive-surface {
-  background: linear-gradient(180deg, rgba(25, 41, 66, 0.86) 0%, rgba(18, 30, 50, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(22, 36, 58, 0.88) 0%, rgba(14, 23, 39, 0.96) 100%);
   border: 1px solid rgba(248, 250, 252, 0.09);
   box-shadow:
-    0 14px 34px -14px rgba(2, 6, 23, 0.72),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    0 16px 38px -16px rgba(2, 6, 23, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
 }
 
 .festive-surface-hover {
@@ -70,17 +71,63 @@
 
 .festive-surface-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(248, 250, 252, 0.16);
+  border-color: rgba(248, 250, 252, 0.18);
   box-shadow:
-    0 20px 40px -16px rgba(2, 6, 23, 0.85),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    0 22px 44px -16px rgba(2, 6, 23, 0.88),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Answer reveal container animation */
+/* Spotify Wrapped editorial poster stage palettes (strictly zero purple/violet) */
+.wrapped-stage-emerald {
+  background:
+    radial-gradient(circle at 85% 16%, rgba(30, 215, 96, 0.24), transparent 48%),
+    radial-gradient(circle at 14% 88%, rgba(245, 158, 11, 0.16), transparent 52%),
+    linear-gradient(155deg, #0b1917 0%, #09111e 58%, #0d1624 100%);
+}
+
+.wrapped-stage-solar {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.26), transparent 48%),
+    radial-gradient(circle at 16% 85%, rgba(239, 68, 68, 0.16), transparent 52%),
+    linear-gradient(155deg, #1d150b 0%, #101320 60%, #0b1220 100%);
+}
+
+.wrapped-stage-crimson {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(239, 68, 68, 0.25), transparent 48%),
+    radial-gradient(circle at 18% 85%, rgba(251, 146, 60, 0.18), transparent 52%),
+    linear-gradient(155deg, #1f0f14 0%, #101422 60%, #0b1220 100%);
+}
+
+.wrapped-stage-teal {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(20, 184, 166, 0.24), transparent 48%),
+    radial-gradient(circle at 14% 84%, rgba(30, 215, 96, 0.15), transparent 52%),
+    linear-gradient(155deg, #0a1c20 0%, #0c1524 60%, #09101d 100%);
+}
+
+.wrapped-stage-lime {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(163, 230, 53, 0.22), transparent 48%),
+    radial-gradient(circle at 18% 84%, rgba(16, 185, 129, 0.18), transparent 52%),
+    linear-gradient(155deg, #131c0d 0%, #0c1422 60%, #09101c 100%);
+}
+
+/* Subtle tactile paper/vinyl grain overlay for Wrapped poster stages */
+.wrapped-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Animations */
 @keyframes answerReveal {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.99);
+    transform: translateY(6px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -89,7 +136,59 @@
 }
 
 .animate-reveal {
-  animation: answerReveal 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: answerReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stage-in {
+  animation: slideStageIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrow 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Equalizer bars for active Wrapped badge */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+.eq-bar-2 {
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out 0.2s infinite;
+}
+.eq-bar-3 {
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out 0.4s infinite;
 }
 
 /* Hide horizontal scrollbar on mobile tab strip while preserving touch scroll */
